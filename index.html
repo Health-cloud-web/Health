@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Body Compass Check-up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .intro {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .survey-section {
+            margin-bottom: 30px;
+        }
+
+        .question-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .question-item:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+
+        .question-item.checked {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .question-text {
+            flex: 1;
+            font-size: 1.05em;
+            color: #444;
+            cursor: pointer;
+        }
+
+        .results-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        .score-display {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .result-card {
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .result-green {
+            background: #e8f5e8;
+            border-left: 5px solid #4caf50;
+        }
+
+        .result-yellow {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+        }
+
+        .result-red {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+        }
+
+        .result-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .result-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .result-description {
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .reset-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .reset-button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The "Body Compass" Check-up</h1>
+            <p>Where Are You on Your Path to Balance?</p>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <p>Take a moment to tune in. Read the following statements and simply check those that resonate with your current experience. Don't overthink it – your first intuition is often the most accurate.</p>
+            </div>
+
+            <div class="survey-section">
+                <h3 style="margin-bottom: 20px; color: #667eea;">Check the statements that apply to you:</h3>
+                
+                <div class="question-item" onclick="toggleCheck(this, 0)">
+                    <input type="checkbox" class="checkbox" id="q0">
+                    <label class="question-text" for="q0">I wake up tired, and that feeling persists throughout the day, even after a good night's sleep.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 1)">
+                    <input type="checkbox" class="checkbox" id="q1">
+                    <label class="question-text" for="q1">My stomach is often upset, bloated, or I frequently experience digestive discomfort after meals.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 2)">
+                    <input type="checkbox" class="checkbox" id="q2">
+                    <label class="question-text" for="q2">It seems that every time stress increases, I inevitably catch a cold or feel exhausted.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 3)">
+                    <input type="checkbox" class="checkbox" id="q3">
+                    <label class="question-text" for="q3">I often feel emotionally drained, irritable, or my mood changes unpredictably.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 4)">
+                    <input type="checkbox" class="checkbox" id="q4">
+                    <label class="question-text" for="q4">Hormonal changes or menstrual cycles cause significant discomfort or disruption in my life.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 5)">
+                    <input type="checkbox" class="checkbox" id="q5">
+                    <label class="question-text" for="q5">I find it difficult to assert myself, to say "no," or I feel that my personal boundaries are often crossed.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 6)">
+                    <input type="checkbox" class="checkbox" id="q6">
+                    <label class="question-text" for="q6">There is a persistent feeling of disconnection, as if I am not truly present or "not myself."</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 7)">
+                    <input type="checkbox" class="checkbox" id="q7">
+                    <label class="question-text" for="q7">I feel isolated, as if no one truly understands the depth of what I am going through.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 8)">
+                    <input type="checkbox" class="checkbox" id="q8">
+                    <label class="question-text" for="q8">A part of me is hesitant, even fearful, to listen to my body's deeper messages.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 9)">
+                    <input type="checkbox" class="checkbox" id="q9">
+                    <label class="question-text" for="q9">My life seems devoid of spontaneous joy, energy, or that vibrant spark I once knew.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 10)">
+                    <input type="checkbox" class="checkbox" id="q10">
+                    <label class="question-text" for="q10">I frequently find myself clenching my jaw, grinding my teeth, or carrying tension in my shoulders and neck.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 11)">
+                    <input type="checkbox" class="checkbox" id="q11">
+                    <label class="question-text" for="q11">I have difficulty falling asleep, staying asleep, or my sleep does not feel restorative.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 12)">
+                    <input type="checkbox" class="checkbox" id="q12">
+                    <label class="question-text" for="q12">My cravings for certain foods (sugar, caffeine, processed snacks) seem uncontrollable.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 13)">
+                    <input type="checkbox" class="checkbox" id="q13">
+                    <label class="question-text" for="q13">I often feel anxious, restless, or my mind races with worries.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 14)">
+                    <input type="checkbox" class="checkbox" id="q14">
+                    <label class="question-text" for="q14">I notice unexplained aches, stiffness, or discomfort in different parts of my body.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 15)">
+                    <input type="checkbox" class="checkbox" id="q15">
+                    <label class="question-text" for="q15">I tend to bottle up my emotions rather than expressing them openly and healthily.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 16)">
+                    <input type="checkbox" class="checkbox" id="q16">
+                    <label class="question-text" for="q16">I have lost interest in hobbies or activities I once enjoyed.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 17)">
+                    <input type="checkbox" class="checkbox" id="q17">
+                    <label class="question-text" for="q17">I feel a sense of overwhelm when faced with daily tasks or decisions.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 18)">
+                    <input type="checkbox" class="checkbox" id="q18">
+                    <label class="question-text" for="q18">My skin frequently breaks out, or I suffer from persistent skin irritations.</label>
+                </div>
+
+                <div class="question-item" onclick="toggleCheck(this, 19)">
+                    <input type="checkbox" class="checkbox" id="q19">
+                    <label class="question-text" for="q19">I often feel guilty or responsible for the feelings and actions of others.</label>
+                </div>
+            </div>
+
+            <div class="results-section" id="results">
+                <h3 style="color: #667eea; margin-bottom: 20px;">Your Body's Health Report Card: Understanding Your Results</h3>
+                <div class="score-display" id="scoreDisplay">Score: 0/20</div>
+                <div id="resultContent"></div>
+                <button class="reset-button" onclick="resetSurvey()">Take Survey Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let checkedCount = 0;
+
+        function toggleCheck(element, questionId) {
+            const checkbox = document.getElementById(`q${questionId}`);
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                element.classList.add('checked');
+                checkedCount++;
+            } else {
+                element.classList.remove('checked');
+                checkedCount--;
+            }
+            
+            updateResults();
+        }
+
+        function updateResults() {
+            const resultsSection = document.getElementById('results');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const resultContent = document.getElementById('resultContent');
+            
+            scoreDisplay.textContent = `Score: ${checkedCount}/20`;
+            resultsSection.style.display = 'block';
+            
+            let resultHTML = '';
+            
+            if (checkedCount < 7) {
+                resultHTML = `
+                    <div class="result-card result-green">
+                        <div class="result-title">
+                            <span class="result-icon">✅</span>
+                            Less than 7 checks: Nurture Your Balance!
+                        </div>
+                        <div class="result-description">
+                            Your system shows remarkable resilience. Although your balance may be delicate, it is largely manageable. This is a great opportunity to continue nourishing your well-being through mindful practices.
+                        </div>
+                    </div>
+                `;
+            } else if (checkedCount >= 7 && checkedCount <= 14) {
+                resultHTML = `
+                    <div class="result-card result-yellow">
+                        <div class="result-title">
+                            <span class="result-icon">⚠️</span>
+                            7 to 14 checks: Time to Deepen the Dialogue!
+                        </div>
+                        <div class="result-description">
+                            Your body is sending clearer signals that it needs more of your attention. This is a crucial moment to listen more deeply to your inner wisdom and unmet needs. Exploring professional support could bring invaluable insights and tools.
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultHTML = `
+                    <div class="result-card result-red">
+                        <div class="result-title">
+                            <span class="result-icon">🔴</span>
+                            15 checks or more: Your System is Calling for Help!
+                        </div>
+                        <div class="result-description">
+                            Your body is likely overwhelmed and sending strong distress signals. It is essential to seek professional guidance to help you unravel the root causes of your symptoms and embark on the path to regaining clarity, vitality, and true well-being.
+                        </div>
+                    </div>
+                `;
+            }
+            
+            resultContent.innerHTML = resultHTML;
+        }
+
+        function resetSurvey() {
+            checkedCount = 0;
+            
+            for (let i = 0; i < 20; i++) {
+                const checkbox = document.getElementById(`q${i}`);
+                const questionItem = checkbox.closest('.question-item');
+                checkbox.checked = false;
+                questionItem.classList.remove('checked');
+            }
+            
+            document.getElementById('results').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.checkbox');
+            checkboxes.forEach((checkbox, index) => {
+                checkbox.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const questionItem = checkbox.closest('.question-item');
+                    
+                    if (checkbox.checked) {
+                        questionItem.classList.add('checked');
+                        checkedCount++;
+                    } else {
+                        questionItem.classList.remove('checked');
+                        checkedCount--;
+                    }
+                    
+                    updateResults();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
